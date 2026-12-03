@@ -1,5 +1,590 @@
-<!doctype html>
-<meta charset="utf-8">
-<title>Pilgrim Preceptors Membership Application</title>
-<meta http-equiv="refresh" content="0; url=Pilgrim_Preceptors_Membership_Application.html">
-<a href="Pilgrim_Preceptors_Membership_Application.html">Pilgrim_Preceptors_Membership_Application.html</a>
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Pilgrim Preceptors · Region Hellas</title>
+<meta name="description" content="The Masonic Order of Pilgrim Preceptors · Region Hellas — regional calendar, official banners and Secretariat access."/>
+<style>
+:root{--purple:#642078;--deep:#321146;--gold:#c69b36;--gold-l:#e8ca7a;--navy:#14204a;--cream:#fbfaf6;--ink:#28212c;--muted:#66556b;--line:#eadfcb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);font-family:Georgia,'Times New Roman',serif;color:var(--ink)}
+a{color:var(--purple)}
+header.top{background:linear-gradient(110deg,#31123d,#692879);color:#fff;text-align:center;padding:26px 14px 22px;border-bottom:5px solid var(--gold)}
+header.top .eyebrow{letter-spacing:.15em;font-size:12px;color:var(--gold-l)}
+header.top h1{font-size:clamp(22px,3.2vw,36px);margin:9px 0 4px;letter-spacing:.04em}
+header.top p{margin:5px;color:#e6d3ec}
+
+/* Main menu */
+nav.menu{position:sticky;top:0;z-index:10;background:var(--deep);border-bottom:3px solid var(--gold);box-shadow:0 4px 18px #1a0a2433}
+nav.menu ul{list-style:none;margin:0 auto;padding:0 8px;display:flex;justify-content:center;flex-wrap:wrap;max-width:1060px}
+nav.menu a{display:flex;align-items:center;gap:8px;padding:15px 20px;color:#f1e6f4;text-decoration:none;font:600 14px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;border-bottom:3px solid transparent;margin-bottom:-3px}
+nav.menu a:hover{color:var(--gold-l)}
+nav.menu a[aria-current=page]{color:var(--gold-l);border-bottom-color:var(--gold-l)}
+nav.menu svg{width:16px;height:16px;flex:none}
+@media(max-width:560px){nav.menu a{padding:13px 10px;font-size:11.5px;letter-spacing:.06em;gap:5px}nav.menu svg{display:none}}
+
+main{margin:auto;padding:22px 16px 50px}
+section.view{display:none}
+section.view.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2.title{color:var(--deep);text-align:center;font-size:clamp(22px,2.6vw,30px);margin:18px 0 4px;letter-spacing:.03em}
+.rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px auto 6px;color:var(--gold)}
+.rule::before,.rule::after{content:"";height:1px;width:80px;background:linear-gradient(90deg,transparent,var(--gold))}
+.rule::after{transform:scaleX(-1)}
+.sub{text-align:center;color:var(--muted);margin:0 0 24px;font:14px system-ui,sans-serif}
+
+/* Invitation */
+details{margin:26px auto;max-width:850px;border:1px solid #ddd0e3;border-radius:7px;padding:13px;background:#fff}
+summary{cursor:pointer;font-weight:bold;color:var(--purple)}
+pre{white-space:pre-wrap;font:14px/1.6 Georgia,serif;overflow-wrap:anywhere}
+
+/* Banners */
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:stretch}
+figure.banner.featured{max-width:330px;margin:0 auto 28px}
+.featured img{height:400px!important}
+@media(max-width:820px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}figure.banner img{height:230px}.featured img{height:340px!important}}
+figure.banner{margin:0;text-align:center;background:#fff;padding:16px 12px 16px;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+figure.banner:hover{transform:translateY(-3px);box-shadow:0 10px 26px #32203b22}
+figure.banner button{all:unset;cursor:zoom-in;display:block}
+figure.banner button:focus-visible{outline:2px solid var(--purple);outline-offset:4px}
+figure.banner img{width:100%;height:290px;object-fit:contain}
+figcaption{margin-top:12px;font:700 11px/1.5 system-ui,sans-serif;color:#542164;letter-spacing:.06em}
+figcaption span{display:block;font-weight:400;color:var(--muted);letter-spacing:.04em}
+.lightbox{position:fixed;inset:0;background:#160a1dee;display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:86vh;object-fit:contain;filter:drop-shadow(0 10px 40px #000a)}
+.lightbox p{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:var(--gold-l);font:600 13px system-ui,sans-serif;letter-spacing:.1em;margin:0}
+.lightbox .x{position:absolute;top:12px;right:16px;background:none;border:1px solid var(--gold);color:#fff;border-radius:50%;width:40px;height:40px;font-size:22px;cursor:pointer}
+
+/* Calendar */
+.feature{background:linear-gradient(135deg,#2a0f37 0%,#4d1a5e 55%,#14204a 100%);color:#f4ecf6;border-radius:14px;padding:30px 26px;border:1px solid var(--gold);box-shadow:0 12px 40px #32114640;position:relative;overflow:hidden}
+.feature::after{content:"";position:absolute;inset:8px;border:1px solid #c69b3655;border-radius:9px;pointer-events:none}
+.feature .kicker{font:600 12px system-ui,sans-serif;letter-spacing:.2em;color:var(--gold-l);text-transform:uppercase}
+.feature h3{margin:8px 0 14px;font-size:clamp(20px,2.6vw,28px);color:#fff}
+.feature p{line-height:1.75;margin:0;font-size:16px;color:#ece0f0}
+.feature .grid{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start;position:relative;z-index:1}
+@media(max-width:640px){.feature .grid{grid-template-columns:1fr}}
+
+.datetile{width:118px;border-radius:10px;overflow:hidden;background:#fff;color:var(--deep);text-align:center;box-shadow:0 6px 18px #0004;border:1px solid var(--gold);flex:none}
+.datetile .m{background:var(--purple);color:#fff;font:700 12px system-ui,sans-serif;letter-spacing:.18em;padding:7px 0;text-transform:uppercase}
+.datetile .d{font-size:50px;font-weight:700;line-height:1;padding:10px 0 2px}
+.datetile .w{font:600 11px system-ui,sans-serif;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;padding-bottom:4px}
+.datetile .y{font:700 12px system-ui,sans-serif;color:var(--gold);padding-bottom:9px;letter-spacing:.1em}
+
+.years{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:34px}
+.year{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 4px 20px #32203b14}
+.year > header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(90deg,var(--deep),var(--purple));color:#fff;border-bottom:3px solid var(--gold)}
+.year > header h4{margin:0;font-size:26px;letter-spacing:.06em}
+.badge{font:700 10.5px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:20px;border:1px solid var(--gold-l);color:var(--gold-l)}
+.badge.conf{background:var(--gold);color:var(--deep);border-color:var(--gold)}
+.events{list-style:none;margin:0;padding:6px 20px 14px}
+.events li{display:flex;gap:16px;padding:16px 0;border-bottom:1px dashed #e4d7c0;align-items:flex-start}
+.events li:last-child{border-bottom:0}
+.mini{width:62px;flex:none;border:1px solid var(--gold);border-radius:8px;overflow:hidden;text-align:center;background:#fff}
+.mini .m{background:var(--purple);color:#fff;font:700 9.5px system-ui,sans-serif;letter-spacing:.14em;padding:4px 0}
+.mini .d{font-size:26px;font-weight:700;color:var(--deep);padding:4px 0 0;line-height:1.1}
+.mini .w{font:600 9px system-ui,sans-serif;letter-spacing:.1em;color:var(--muted);padding-bottom:5px}
+.events b{display:block;color:var(--deep);font-size:15.5px;margin-bottom:3px}
+.events .org{font:600 11px system-ui,sans-serif;letter-spacing:.08em;color:var(--gold);text-transform:uppercase}
+.events p{margin:5px 0 0;font:13.5px/1.55 system-ui,sans-serif;color:#4e4254}
+.ics{display:inline-block;margin-top:8px;font:600 12px system-ui,sans-serif;color:var(--purple);text-decoration:none;border:1px solid #d9c6e0;border-radius:16px;padding:4px 11px;cursor:pointer;background:#fff}
+.ics:hover{background:#f6eef8}
+.note{margin:28px auto 0;font:13px/1.6 system-ui,sans-serif;color:var(--muted)}
+.note strong{color:var(--deep)}
+
+footer{text-align:center;border-top:2px solid var(--gold);padding:22px;color:#6e5d74;font:12px system-ui,sans-serif}
+footer a{color:#6e5d74}
+
+@media print{header.top,nav.menu,footer,details,.ics{display:none!important}body{background:#fff}main{padding:0}section.view{display:none!important}section.view.active{display:block!important}}
+/* Site navigation and responsive layout */
+:root {
+  --gutter: clamp(14px, 4vw, 32px);
+  --surface: #fffdf9;
+}
+body { font-family: system-ui, sans-serif; }
+h1, h2, h3, h4, .datetile, .mini { font-family: Georgia, serif; }
+header.top {
+  padding-top: calc(clamp(28px, 6vw, 62px) + env(safe-area-inset-top));
+  padding-bottom: clamp(25px, 5vw, 48px);
+}
+header.top .eyebrow { line-height: 1.5; }
+header.top h1 { font-size: clamp(32px, 6vw, 60px); }
+header.top p { line-height: 1.5; }
+nav.menu { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
+nav.menu ul { gap: 4px; padding: 4px 12px; }
+nav.menu a {
+  min-height: 48px;
+  justify-content: center;
+  text-align: center;
+  margin: 0;
+  padding: 8px 14px;
+  font-size: .875rem;
+  line-height: 1.25;
+  letter-spacing: .015em;
+  text-transform: none;
+}
+nav.menu a[aria-current="page"] { background: #ffffff14; border-radius: 6px 6px 0 0; }
+main {
+  padding: clamp(20px, 4vw, 44px) max(var(--gutter), env(safe-area-inset-right))
+    clamp(42px, 7vw, 76px) max(var(--gutter), env(safe-area-inset-left));
+}
+h2.title { font-size: clamp(27px, 4vw, 40px); }
+.sub { font-size: 1rem; line-height: 1.5; }
+:focus-visible { outline: 3px solid #a35db2; outline-offset: 3px; }
+nav.menu :focus-visible, .feature :focus-visible { outline-color: var(--gold-l); }
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+  transform: translateY(-160%);
+  padding: 12px;
+  background: white;
+}
+.skip-link:focus { transform: none; }
+.calendar-years { grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr)); }
+.feature { padding: clamp(20px, 4vw, 36px); }
+.feature .grid > div { min-width: 0; }
+.events li > div:last-child { min-width: 0; overflow-wrap: anywhere; }
+.events .org { color: #765521; }
+.events b, .events p, .note { font-size: 1rem; }
+.ics {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  font-size: .875rem;
+}
+summary { padding-block: 10px; }
+figcaption { font-size: .875rem; }
+footer { padding-bottom: max(22px, env(safe-area-inset-bottom)); }
+footer a { display: inline-flex; align-items: center; min-height: 44px; margin-inline: 8px; }
+.secretariat-access { margin-top: 26px; }
+.secretariat-access a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 19px;
+  background: var(--gold-l);
+  color: var(--deep);
+  border-radius: 7px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.secretariat-access a:hover { background: #ffe4a3; }
+.portal-actions {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+  gap: 14px;
+}
+.portal-actions li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+}
+.portal-actions h3 { margin: 0 0 7px; color: var(--deep); }
+.portal-actions p { margin: 0; line-height: 1.5; color: var(--muted); }
+.calendar-portal { margin-top: 20px; text-align: center; }
+.calendar-portal a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 600px) {
+  nav.menu ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-inline: 5px; gap: 2px; }
+  nav.menu a { height: 100%; padding-inline: 2px; font-size: .8125rem; }
+  nav.menu svg { display: none; }
+  nav.menu li:last-child { display: none; }
+  .feature .grid { gap: 16px; }
+  .datetile { width: 94px; }
+  .datetile .d { font-size: 36px; }
+  .year > header { padding: 12px; gap: 8px; }
+  .events { padding-inline: 12px; }
+  .events li { gap: 10px; }
+  .mini { width: 45px; }
+}
+@media (max-width: 350px) {
+  nav.menu ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery { grid-template-columns: 1fr; }
+  .events li { display: grid; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+.order-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 42px);
+  margin: 20px auto 0;
+  padding: clamp(20px, 5vw, 42px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.order-journey {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+@media (max-width: 680px) {
+  .order-intro { grid-template-columns: minmax(0, 1fr); }
+  .order-journey { max-width: 420px; justify-self: center; }
+}
+.order-intro p { font-size: 1.0625rem; line-height: 1.7; margin: 0 0 1em; }
+.order-intro .signature { padding-top: 18px; border-top: 1px solid var(--line); margin-bottom: 0; }
+.order-intro .signature span { color: var(--muted); font-size: .9375rem; }
+.order-intro .signature .official-title { display: block; color: var(--purple); font-weight: 700; font-size: .9375rem; }
+.order-intro .order-source { margin: 16px 0 0; font-size: .9375rem; }
+.order-intro .order-source a { display: inline-flex; align-items: center; min-height: 44px; }
+
+
+.order-guide { margin-top: clamp(34px, 6vw, 60px); }
+.order-guide h3 { color: var(--deep); font-size: clamp(24px, 3vw, 32px); margin: 0 0 10px; }
+.order-guide p, .order-guide li { line-height: 1.65; }
+.order-guide .guide-lead { margin: 0 0 22px; }
+.order-stages {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+}
+.order-stages li {
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  background: linear-gradient(142deg, var(--deep), #50215e);
+  color: #fff;
+}
+.order-stages h4, .order-guide-card h4 { font-size: 1.2rem; margin: 0 0 6px; }
+.order-stages .route { color: var(--gold-l); font-size: .875rem; }
+.order-stages p, .order-guide-card p { margin: 7px 0 0; }
+.order-guide-grid {
+  margin-top: 14px; display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+}
+.order-guide-card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-top: 3px solid var(--gold); border-radius: 10px;
+  padding: clamp(16px, 3vw, 25px);
+}
+.order-guide-card h4 { color: var(--deep); }
+.order-guide details { max-width: none; margin: 14px 0; }
+.order-guide details ul { columns: 2; padding-inline-start: 22px; }
+.order-guide details li { break-inside: avoid; }
+.order-guide .sources { color: var(--muted); font-size: .9375rem; }
+@media (max-width: 680px) {
+  .order-stages, .order-guide-grid { grid-template-columns: minmax(0, 1fr); }
+  .order-guide details ul { columns: 1; }
+}
+
+.order-history {
+  margin-top: clamp(30px, 5vw, 52px);
+  padding: clamp(18px, 5vw, 42px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  border-radius: 12px;
+  scroll-margin-top: 120px;
+}
+.order-history p { margin: 0 0 1em; }
+
+html[lang="el"] [data-copy="en"], html[lang="en"] [data-copy="el"] { display: none !important; }
+.site-language {
+  position: fixed;
+  top: max(7px, env(safe-area-inset-top));
+  right: max(8px, env(safe-area-inset-right));
+  z-index: 45;
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  background: var(--deep);
+  border: 1px solid var(--gold);
+  border-radius: 9px;
+  box-shadow: 0 3px 12px #0004;
+}
+.site-language button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 48px;
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: white;
+  font: 700 .75rem system-ui, sans-serif;
+  cursor: pointer;
+}
+.site-language button[aria-pressed="true"] { background: var(--gold-l); color: var(--deep); }
+.site-language button:focus-visible { outline-color: white; }
+.site-language span { font-size: 1.15rem; }
+header.top { padding-top: calc(62px + env(safe-area-inset-top)); }
+nav.menu { top: calc(63px + env(safe-area-inset-top)); }
+.order-history { scroll-margin-top: calc(185px + env(safe-area-inset-top)); }
+@media print { .site-language { display: none !important; } }
+
+main p:not(.sub, .signature, .order-source, .calendar-portal) {
+  text-align: justify;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+.site-credit { margin: 6px auto 0; font-size: .875rem; line-height: 1.6; }
+.site-credit strong { color: var(--purple); }
+</style>
+</head>
+<body>
+<div class="site-language" role="group" aria-label="Γλώσσα / Language">
+  <button type="button" data-language="el" lang="el" aria-label="Ελληνικά" aria-pressed="true"><span aria-hidden="true">🇬🇷</span> EL</button>
+  <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false"><span aria-hidden="true">🇬🇧</span> EN</button>
+</div>
+<a class="skip-link" href="#main-content"><span data-copy="el">Μετάβαση στο περιεχόμενο</span><span data-copy="en">Skip to content</span></a>
+<header class="top">
+  <div class="eyebrow">THE MASONIC ORDER OF PILGRIM PRECEPTORS</div>
+  <h1>REGION HELLAS</h1>
+  <p><span data-copy="el">Τέσσερα Conclaves και εγκαίνια της νέας Περιφέρειας</span><span data-copy="en">Four Conclaves and Inauguration of a New Region</span></p>
+</header>
+
+<nav class="menu" aria-label="Κύρια πλοήγηση" data-aria-label-en="Main menu" data-aria-label-el="Κύρια πλοήγηση">
+  <ul>
+    <li><a href="#home" data-view="home"><span data-copy="el">Αρχική</span><span data-copy="en">Home</span></a></li>
+    <li><a href="#banners" data-view="banners"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3v18M5 4h13l-3 4.5 3 4.5H5"/></svg><span data-copy="el">Λάβαρα</span><span data-copy="en">Banners</span></a></li>
+    <li><a href="#calendar" data-view="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span data-copy="el">Ημερολόγιο</span><span data-copy="en">Calendar</span></a></li>
+    <li><a href="#secretariat" data-view="secretariat"><span data-copy="el">Γραμματεία</span><span data-copy="en">Secretariat</span></a></li>
+    <li><a href="constitution/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6M8 14h8M8 17h6"/></svg><span data-copy="el">Κανονισμοί 2026</span><span data-copy="en">Constitutions 2026</span></a></li>
+    <li><a href="Pilgrim_Preceptors_Membership_Application.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span data-copy="el">Αίτηση μέλους</span><span data-copy="en">Membership Application</span></a></li>
+    <li><a href="https://pilgrimpreceptors.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span data-copy="el">Επίσημος ιστότοπος</span><span data-copy="en">Official Website</span></a></li>
+  </ul>
+</nav>
+
+<main id="main-content" tabindex="-1">
+  <section class="view active" id="view-home" aria-labelledby="h-home">
+    <h2 class="title" id="h-home"><span data-copy="el">Τι διδάσκει το Τάγμα</span><span data-copy="en">What the Order teaches</span></h2>
+    <div class="order-intro">
+      <img class="order-journey" src="assets/story/pilgrim-journey.webp" width="960" height="1200"
+           alt="Τρεις προσκυνητές στηρίζουν ο ένας τον άλλον σε έναν πέτρινο δρόμο, με την Ιερουσαλήμ, μια ρωμαϊκή αψίδα και τους λόφους της Αγγλίας στον ορίζοντα." data-alt-en="Three pilgrims support each other on a stone road, with Jerusalem, a Roman arch and the hills of England on the horizon." data-alt-el="Τρεις προσκυνητές στηρίζουν ο ένας τον άλλον σε έναν πέτρινο δρόμο, με την Ιερουσαλήμ, μια ρωμαϊκή αψίδα και τους λόφους της Αγγλίας στον ορίζοντα.">
+      <div>
+        <p><strong><span data-copy="el">Τι μπορεί να μας διδάξει ένα ταξίδι από την Ιερουσαλήμ ως την Αγγλία;</span><span data-copy="en">What can a journey from Jerusalem to England teach us?</span></strong> <span data-copy="el">Στις τελετές των Pilgrim Preceptors, το πρώτο μέρος του ταξιδιού οδηγεί τον Προσκυνητή στη Ρώμη. Στο δεύτερο, η αφήγηση συνεχίζεται από τη Ρώμη στην Αγγλία. Μέσα από αυτή τη διαδρομή, το Τάγμα αφηγείται πώς, κατά την παράδοσή του, ο Τεκτονισμός έφτασε στην Αγγλία.</span><span data-copy="en">In the ceremonies of the Pilgrim Preceptors, the first part of the journey takes the Pilgrim to Rome. In the second, the story continues from Rome to England. Through this journey the Order tells how, in its tradition, Freemasonry reached England.</span></p>
+        <p><span data-copy="el">Το νόημα της διαδρομής χωρά σε τρεις λέξεις:</span><span data-copy="en">The meaning of the journey can be summed up in three words:</span> <strong><span data-copy="el">Αδελφοσύνη, Ισότητα και Ελευθερία.</span><span data-copy="en">Fraternity, Equality and Liberty.</span></strong> <span data-copy="el">Τι σημαίνουν στην πράξη; Να στεκόμαστε δίπλα στον άλλον, να του αναγνωρίζουμε την ίδια αξία που ζητούμε για εμάς και να σεβόμαστε την ελευθερία του.</span><span data-copy="en">What do they mean in practice? To stand by one another, to recognise in others the same worth we claim for ourselves and to respect their freedom.</span></p>
+        <p class="signature"><span data-copy="el">Με αδελφικούς χαιρετισμούς,</span><span data-copy="en">With fraternal greetings,</span><br><strong><span data-copy="el">Δημήτριος Σκιαδόπουλος</span><span data-copy="en">Dimitrios Skiadopoulos</span></strong><strong class="official-title" lang="en">Past Assistant Grand Marshal, Executive Organiser, Region Hellas</strong></p>
+        <p class="order-source"><a href="https://pilgrimpreceptors.com/"><span data-copy="el">Επίσημος ιστότοπος του Τάγματος στην Αγγλία</span><span data-copy="en">Official website of the Order in England</span></a></p>
+      </div>
+    </div>
+
+    <section class="order-guide" aria-labelledby="order-guide-title">
+      <h3 id="order-guide-title"><span data-copy="el">Το Τεκτονικό Τάγμα των Προσκυνητών Καθηγουμένων</span><span data-copy="en">The Masonic Order of Pilgrim Preceptors</span></h3>
+      <p class="guide-lead"><span data-copy="el">Το Τάγμα δέχεται μέλη διαφορετικών θρησκειών. Η παράδοσή του αφηγείται, μέσα από τεκτονικούς θρύλους, τη διάδοση της Βασιλικής Τέχνης από την Ιερουσαλήμ προς τη Δύση.</span><span data-copy="en">The Order welcomes members of different faiths. Its tradition uses Masonic legends to tell of the spread of the Royal Art from Jerusalem to the West.</span></p>
+      <ol class="order-stages" aria-label="Οι δύο βαθμοί και η εγκατάσταση στην Έδρα" data-aria-label-en="The two degrees and the Installation in the Chair" data-aria-label-el="Οι δύο βαθμοί και η εγκατάσταση στην Έδρα">
+        <li><h4><span data-copy="el">Προσκυνητής · </span>Pilgrim</h4><span class="route"><span data-copy="el">Ιερουσαλήμ · Ρώμη</span><span data-copy="en">Jerusalem · Rome</span></span><p><span data-copy="el">Ο πρώτος βαθμός ακολουθεί τον Προσκυνητή από τα ερείπια του Ναού της Ιερουσαλήμ έως τις κατακόμβες της Ρώμης. Στον θρύλο, ζητά την επιστροφή των ιερών οροθεσίων της Βασιλικής Τέχνης.</span><span data-copy="en">The first degree follows the Pilgrim from the ruins of the Temple in Jerusalem to the catacombs of Rome. In the legend, he seeks the restoration of the sacred landmarks of the Royal Art.</span></p></li>
+        <li><h4><span data-copy="el">Καθηγούμενος · </span>Preceptor</h4><span class="route"><span data-copy="el">Ρώμη · Αγγλία</span><span data-copy="en">Rome · England</span></span><p><span data-copy="el">Ο δεύτερος βαθμός συνδέει το ταξίδι με τον Αυγουστίνο της Καντουαρίας και τη μετάδοση των τεκτονικών αρχών. Η διδασκαλία του αναφέρεται σε επτά συμβολικά γεγονότα και στα Φώτα του Τεκτονισμού.</span><span data-copy="en">The second degree links the journey to Augustine of Canterbury and the transmission of Masonic principles. Its teaching refers to seven symbolic events and to the Lights of Freemasonry.</span></p></li>
+        <li><h4><span data-copy="el">Έκλαμπρος Καθηγούμενος · </span>Illustrious Preceptor</h4><span class="route"><span data-copy="el">Εγκατάσταση στην Έδρα</span><span data-copy="en">Installation in the Chair</span></span><p><span data-copy="el">Κατά την ανάληψη της προεδρίας του Κονκλαβίου αποδίδεται η Τάξη του Ιερού Διδασκάλου. Η τελετή αντλεί από τη βιβλική αφήγηση του Ιησού του Ναυή και της ανάληψης της ηγεσίας.</span><span data-copy="en">The Order of the Holy Teacher is conferred on taking the chair of a Conclave. The ceremony draws on the biblical account of Joshua assuming leadership.</span></p></li>
+      </ol>
+      <div class="order-guide-grid">
+        <article class="order-guide-card">
+          <h4><span data-copy="el">Εισδοχή και ενεργή ιδιότητα</span><span data-copy="en">Admission and continued membership</span></h4>
+          <p><span data-copy="el">Η εισδοχή γίνεται κατόπιν πρόσκλησης. Ο υποψήφιος πρέπει να είναι ενεργό μέλος αναγνωρισμένου Περιστυλίου Βασιλικής Αψίδας και Συμβολικής Στοάς, με την ιδιότητα του Πρώην Πρώτου Άρχοντος ή αντίστοιχου αξιώματος και του Πρώην Σεβασμίου αντίστοιχα. Η ενεργή ιδιότητα και στα δύο σώματα απαιτείται και για την παραμονή στο Τάγμα. Για ορισμένα Κονκλάβια των ΗΠΑ ισχύει ειδική πρόβλεψη για τον βαθμό του Πρώην Σεβασμίου.</span><span data-copy="en">Admission is by invitation. Candidates must be subscribing members of a recognised Royal Arch Chapter and Craft Lodge and hold the rank of Past First Principal (or equivalent) and Past Master respectively. Continued membership requires active membership in both bodies. A special provision for the rank of Past Master applies to certain US Conclaves.</span></p>
+        </article>
+        <article class="order-guide-card">
+          <h4><span data-copy="el">Οργάνωση του Τάγματος</span><span data-copy="en">Organisation of the Order</span></h4>
+          <p><span data-copy="el">Το Κονκλάβιο είναι η τοπική μονάδα του Τάγματος. Τη συνολική διοίκηση ασκούν ο Μεγάλος Διδάσκαλος και οι αξιωματικοί του Μεγάλου Κονκλαβίου.</span><span data-copy="en">The Conclave is the local unit of the Order. The Grand Master and the officers of Grand Conclave oversee the Order as a whole.</span></p>
+        </article>
+      </div>
+      <details>
+        <summary><span data-copy="el">Τα αξιώματα του Κονκλαβίου</span><span data-copy="en">Officers of a Conclave</span></summary>
+        <ul>
+          <li><span data-copy="el">Έκλαμπρος Καθηγούμενος</span><span data-copy="en">Illustrious Preceptor</span></li><li><span data-copy="el">Έξοχος Καθηγούμενος</span><span data-copy="en">Excellent Preceptor</span></li><li><span data-copy="el">Άξιος Καθηγούμενος</span><span data-copy="en">Worthy Preceptor</span></li>
+          <li><span data-copy="el">Ευχέτης Καθηγούμενος</span><span data-copy="en">Chaplain</span></li><li><span data-copy="el">Γραφέας Καθηγούμενος</span><span data-copy="en">Scribe</span></li><li><span data-copy="el">Τελετάρχης Καθηγούμενος</span><span data-copy="en">Marshal</span></li>
+          <li><span data-copy="el">Θησαυροφύλακας Καθηγούμενος</span><span data-copy="en">Treasurer</span></li><li><span data-copy="el">Πρόσθετος Τελετάρχης Καθηγούμενος</span><span data-copy="en">Assistant Marshal</span></li>
+          <li><span data-copy="el">Οργανιστής Καθηγούμενος</span><span data-copy="en">Organist</span></li><li><span data-copy="el">Φύλακας της Πύλης</span><span data-copy="en">Gatekeeper</span></li>
+          <li><span data-copy="el">Επιμελητής Καθηγούμενος (έως τρεις)</span><span data-copy="en">Steward (up to three)</span></li><li><span data-copy="el">Φρουρός Καθηγούμενος</span><span data-copy="en">Guard</span></li>
+        </ul>
+      </details>
+      <details>
+        <summary><span data-copy="el">Τα διάσημα και το κόσμημα</span><span data-copy="en">Regalia and jewel</span></summary>
+        <p><span data-copy="el">Ο υποψήφιος προσέρχεται με τα διάσημα της Βασιλικής Αψίδας της δικαιοδοσίας του. Ο Προσκυνητής φέρει το τριγωνικό κόσμημα σε καφέ περιλαίμιο. Ο Καθηγούμενος φέρει πορφυρή ταινία με το έμβλημα, το αντίστοιχο κόσμημα πέτου της Βασιλικής Αψίδας και το κόσμημα του Τάγματος σε λευκό περιλαίμιο. Οι Έκλαμπροι και οι Πρώην Έκλαμπροι Καθηγούμενοι φέρουν το κόσμημα σε πορφυρό περιλαίμιο.</span><span data-copy="en">The candidate wears the Royal Arch regalia of his jurisdiction. The Pilgrim wears the triangular jewel on a brown collar. The Preceptor wears a purple sash bearing the emblem, the appropriate Royal Arch lapel jewel and the jewel of the Order on a white collar. Illustrious Preceptors and Past Illustrious Preceptors wear the jewel on a purple collar.</span></p>
+      </details>
+      <p class="sources"><span data-copy="el">Πηγές: K. B. Jackson,</span><span data-copy="en">Sources: K. B. Jackson,</span> <cite>Beyond the Craft</cite> (2016), <cite>Constitutions and Regulations</cite> <span data-copy="el">(2016), τα τυπικά του Τάγματος και η</span><span data-copy="en">(2016), the rituals of the Order and the</span> <a href="https://pilgrimpreceptors.com/history.php"><span data-copy="el">επίσημη ιστορία του Μεγάλου Κονκλαβίου</span><span data-copy="en">official history of Grand Conclave</span></a>.</p>
+      <section class="order-history" id="order-history" aria-labelledby="order-history-title">
+        <h3 id="order-history-title"><span data-copy="el">Η ιστορία του Τάγματος</span><span data-copy="en">History of the Order</span></h3>
+        <p><span data-copy="el">Οι ρίζες του τυπικού του Τεκτονικού Τάγματος των Προσκυνητών Καθηγουμένων ανάγονται στη δεκαετία του 1870. Η επίσημη συγκρότηση του Τάγματος τοποθετείται στο</span><span data-copy="en">The ritual of the Masonic Order of Pilgrim Preceptors has roots in the 1870s. The Order was formally constituted in</span> <strong>1984</strong><span data-copy="el">. Στον πυρήνα των τελετών του βρίσκεται η παράδοση για τη διάδοση του Τεκτονισμού από την Ιερουσαλήμ έως την Αγγλία. Ο βαθμός του Προσκυνητή αφηγείται το πρώτο σκέλος της πορείας, από την Ιερουσαλήμ στη Ρώμη, ενώ ο βαθμός του Καθηγουμένου συνεχίζει την αφήγηση από τη Ρώμη στην Αγγλία.</span><span data-copy="en">. At the heart of its ceremonies is the tradition of Freemasonry’s passage from Jerusalem to England. The Pilgrim degree tells the first part of that story, from Jerusalem to Rome, while the Preceptor degree continues it from Rome to England.</span></p>
+        <p><span data-copy="el">Η παλαιότερη αφήγηση των απαρχών μάς μεταφέρει σε ένα βροχερό Σαββατοκύριακο στο Μάντσεστερ. Τρεις ηθοποιοί, μέλη του Τεκτονισμού, είχαν μείνει εκεί όταν η παράσταση στην οποία έπαιζαν διακόπηκε αιφνιδίως. Αξιοποιώντας υλικό από τεκτονικές βιβλιοθήκες της βόρειας Αγγλίας, συνέταξαν ένα πρώτο χειρόγραφο. Η νεότερη μελέτη τοποθετεί το έργο των ηθοποιών στις αρχές του 20ού αιώνα και εντοπίζει πίσω του ένα παλαιότερο τυπικό ιρλανδικής προέλευσης.</span><span data-copy="en">The earlier account of the Order’s origins takes us to a rainy weekend in Manchester. Three actors, all Freemasons, were stranded there when their play came to an abrupt end. Drawing on material found in Masonic libraries in northern England, they wrote an initial manuscript. The revised study dates the actors’ work to the early twentieth century and traces it to an older ritual of Irish origin.</span></p>
+        <p><span data-copy="el">Το χειρόγραφο πέρασε από τον <strong>Albert Le Fre</strong> (1870–1969), του οποίου το πραγματικό όνομα ήταν James Albert De Voy, στον γιο του Eric και κατόπιν στον John Edward Nowell Walker. Το 1984, επί Howard Stokes, άρχισε η ανασυγκρότηση του Τάγματος. Ύστερα από επεξεργασία του τυπικού, οι δύο τελετές τελέστηκαν για πρώτη φορά πλήρως τον Μάρτιο του 1986.</span><span data-copy="en">The manuscript passed from <strong>Albert Le Fre</strong> (1870–1969), whose real name was James Albert De Voy, to his son Eric and then to John Edward Nowell Walker. Under Howard Stokes, the Order began to be reorganised in 1984. After revision of the ritual, both ceremonies were worked in full for the first time in March 1986.</span></p>
+        <p><span data-copy="el">Το 1998 καθιερώθηκε στο Λονδίνο το Κονκλάβιο του Αγίου Αυγουστίνου. Με τα χρόνια, το Τάγμα επεκτάθηκε πέρα από τη Βρετανία. Το Κονκλάβιο Mayflower καθιερώθηκε για τις Ηνωμένες Πολιτείες το 2010 και το Κονκλάβιο Athenaeum στην Αθήνα το 2019.</span><span data-copy="en">The Saint Augustine Conclave was consecrated in London in 1998. Over the years the Order expanded beyond Britain. Mayflower Conclave was consecrated for the United States in 2010, and Athenaeum Conclave in Athens in 2019.</span></p>
+       </section>
+    </section>
+  </section>
+
+  <!-- BANNERS -->
+  <section class="view" id="view-banners" aria-labelledby="h-ban">
+    <h2 class="title" id="h-ban"><span data-copy="el">Επίσημα λάβαρα</span><span data-copy="en">Official Banners</span></h2>
+    <div class="rule">✦</div>
+    <p class="sub"><span data-copy="el">Η Περιφέρεια και τα τέσσερα νέα Conclaves</span><span data-copy="en">The Region and its four new Conclaves</span></p>
+    <figure class="banner featured"><button data-full="assets/banners/region-hellas.webp"><img src="assets/banners/region-hellas.webp" alt="Λάβαρο του Region Hellas" data-alt-en="Banner of Region Hellas" data-alt-el="Λάβαρο του Region Hellas" loading="lazy"/></button><figcaption>REGION HELLAS<span>The Masonic Order of Pilgrim Preceptors</span></figcaption></figure>
+    <div class="gallery">
+      <figure class="banner"><button data-full="assets/banners/athens-dionysius-the-areopagite.webp"><img src="assets/banners/athens-dionysius-the-areopagite.webp" alt="Λάβαρο του Dionysius the Areopagite Conclave, Αθήνα" data-alt-en="Banner of Dionysius the Areopagite Conclave, Athens" data-alt-el="Λάβαρο του Dionysius the Areopagite Conclave, Αθήνα" loading="lazy"/></button><figcaption>DIONYSIUS THE AREOPAGITE CONCLAVE<span><span data-copy="el">Αθήνα</span><span data-copy="en">Athens</span></span></figcaption></figure>
+      <figure class="banner"><button data-full="assets/banners/piraeus-pilgrims-haven.webp"><img src="assets/banners/piraeus-pilgrims-haven.webp" alt="Λάβαρο του Pilgrim’s Haven Conclave, Πειραιάς" data-alt-en="Banner of Pilgrim’s Haven Conclave, Piraeus" data-alt-el="Λάβαρο του Pilgrim’s Haven Conclave, Πειραιάς" loading="lazy"/></button><figcaption>PILGRIM’S HAVEN CONCLAVE<span><span data-copy="el">Πειραιάς</span><span data-copy="en">Piraeus</span></span></figcaption></figure>
+      <figure class="banner"><button data-full="assets/banners/corfu-jason-and-sosipater.webp"><img src="assets/banners/corfu-jason-and-sosipater.webp" alt="Λάβαρο του Jason and Sosipater Conclave, Κέρκυρα" data-alt-en="Banner of Jason and Sosipater Conclave, Corfu" data-alt-el="Λάβαρο του Jason and Sosipater Conclave, Κέρκυρα" loading="lazy"/></button><figcaption>JASON AND SOSIPATER CONCLAVE<span><span data-copy="el">Κέρκυρα</span><span data-copy="en">Corfu</span></span></figcaption></figure>
+      <figure class="banner"><button data-full="assets/banners/thessaloniki-via-egnatia.webp"><img src="assets/banners/thessaloniki-via-egnatia.webp" alt="Λάβαρο του Via Egnatia Conclave, Θεσσαλονίκη" data-alt-en="Banner of Via Egnatia Conclave, Thessaloniki" data-alt-el="Λάβαρο του Via Egnatia Conclave, Θεσσαλονίκη" loading="lazy"/></button><figcaption>VIA EGNATIA CONCLAVE<span><span data-copy="el">Θεσσαλονίκη</span><span data-copy="en">Thessaloniki</span></span></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section class="view" id="view-calendar" aria-labelledby="h-cal">
+    <h2 class="title" id="h-cal"><span data-copy="el">Ημερολόγιο</span><span data-copy="en">Calendar</span></h2>
+    <div class="rule">✦</div>
+    <p class="sub"><span data-copy="el">Annual Regional Conclave · Κοινό τεκτονικό διήμερο</span><span data-copy="en">Annual Regional Conclave · Joint Masonic Weekend</span></p>
+
+    <article class="feature">
+      <div class="grid">
+        <div class="datetile" aria-hidden="true"><div class="m"><span data-copy="el">Φεβρουάριος</span><span data-copy="en">February</span></div><div class="d">26</div><div class="w"><span data-copy="el">Παρασκευή</span><span data-copy="en">Friday</span></div><div class="y">2027</div></div>
+        <div>
+          <div class="kicker"><span data-copy="el">Παρασκευή, 26 Φεβρουαρίου 2027</span><span data-copy="en">Friday, 26 February 2027</span></div>
+          <h3>The Masonic Order of Pilgrim Preceptors</h3>
+          <p><span data-copy="el">Θα τελεστεί το Consecration των τεσσάρων νέων Conclaves και θα εγκαινιαστεί επίσημα η νέα Περιφέρεια του Τεκτονικού Τάγματος των Προσκυνητών Καθηγουμένων στην Ελλάδα. Ο Αδελφός Αριστείδης Σάμιος, Past Grand Registrar και Designated Regional Governor, θα αναλάβει το αξίωμα του Regional Governor. Από το τεκτονικό έτος 2026–2027 κάθε Conclave θα συνεδριάζει δύο φορές τον χρόνο. Το Annual Regional Conclave εντάσσεται στο κοινό τεκτονικό διήμερο με το Provincial Grand Court του Order of Athelstan στην Ελλάδα, που συνεδριάζει το τελευταίο Σάββατο του Φεβρουαρίου (28 Φεβρουαρίου 2026 και 27 Φεβρουαρίου 2027). Το 2027 η συνάντηση των Pilgrim Preceptors θα γίνει την Παρασκευή 26 Φεβρουαρίου και το Provincial Grand Court του Athelstan θα ακολουθήσει το Σάββατο 27 Φεβρουαρίου.</span><span data-copy="en">The Consecration of the four new Conclaves and the official Inauguration of the new Region of The Masonic Order of Pilgrim Preceptors in Greece will take place. Bro. Aristidis Samios, Past Grand Registrar and Designated Regional Governor, will assume the office of Regional Governor. From the Masonic year 2026–2027, each Conclave will meet twice annually. The Annual Regional Conclave will form part of a joint Masonic Weekend with the Provincial Grand Court of The Masonic Order of Athelstan in Greece, on the last Saturday of February (28 February 2026 and 27 February 2027). In 2027 the Pilgrim Preceptors meeting will take place on Friday 26 February, followed by the Athelstan Provincial Grand Court on Saturday 27 February.</span></p>
+        </div>
+      </div>
+    </article>
+
+    <div class="years calendar-years">
+      <div class="year">
+        <header><h4>2027</h4><span class="badge conf"><span data-copy="el">Επιβεβαιωμένο</span><span data-copy="en">Confirmed</span></span></header>
+        <ul class="events">
+          <li><div class="mini"><div class="m"><span data-copy="el">ΦΕΒ</span><span data-copy="en">FEB</span></div><div class="d">25</div><div class="w"><span data-copy="el">ΠΕΜ</span><span data-copy="en">THU</span></div></div><div><span class="org"><span data-copy="el">Φιλοξενία</span><span data-copy="en">Hospitality</span></span><b><span data-copy="el">Άφιξη Αδελφών</span><span data-copy="en">Arrival of Brethren</span></b><p><span data-copy="el">Δωρεάν διαμονή για τους Αδελφούς που έρχονται από άλλες περιοχές (Πέμπτη 25 και Παρασκευή 26 Φεβρουαρίου).</span><span data-copy="en">Complimentary accommodation for Brethren travelling from outside the host area (Thursday 25 and Friday 26 February).</span></p></div></li>
+          <li><div class="mini"><div class="m"><span data-copy="el">ΦΕΒ</span><span data-copy="en">FEB</span></div><div class="d">26</div><div class="w"><span data-copy="el">ΠΑΡ</span><span data-copy="en">FRI</span></div></div><div><span class="org">Pilgrim Preceptors</span><b><span data-copy="el">Consecration των τεσσάρων Conclaves και εγκαίνια του Region Hellas</span><span data-copy="en">Consecration of the Four Conclaves &amp; Inauguration of Region Hellas</span></b><p><span data-copy="el">Annual Regional Conclave · Εγκατάσταση του Regional Governor.</span><span data-copy="en">Annual Regional Conclave · Installation of the Regional Governor.</span></p><a class="ics" data-ics="2027-02-26|Pilgrim Preceptors · Consecration of Four Conclaves & Inauguration of Region Hellas"><span data-copy="el">＋ Προσθήκη στο ημερολόγιο</span><span data-copy="en">＋ Add to calendar</span></a></div></li>
+          <li><div class="mini"><div class="m"><span data-copy="el">ΦΕΒ</span><span data-copy="en">FEB</span></div><div class="d">27</div><div class="w"><span data-copy="el">ΣΑΒ</span><span data-copy="en">SAT</span></div></div><div><span class="org">Order of Athelstan</span><b><span data-copy="el">Provincial Grand Court · Περιφέρεια Ελλάδος</span><span data-copy="en">Provincial Grand Court · Province of Greece</span></b><p><span data-copy="el">Αφιέρωση του νέου Provincial Banner και Consecration του όγδοου Court της Περιφέρειας. Η Περιφέρεια προσφέρει γεύμα.</span><span data-copy="en">Dedication of the new Provincial Banner and Consecration of the eighth Court of the Province. Luncheon offered by the Province.</span></p><a class="ics" data-ics="2027-02-27|Order of Athelstan · Provincial Grand Court, Province of Greece"><span data-copy="el">＋ Προσθήκη στο ημερολόγιο</span><span data-copy="en">＋ Add to calendar</span></a></div></li>
+        </ul>
+      </div>
+      <div class="year">
+        <header><h4>2028</h4><span class="badge"><span data-copy="el">Προσωρινό</span><span data-copy="en">Provisional</span></span></header>
+        <ul class="events">
+          <li><div class="mini"><div class="m"><span data-copy="el">ΦΕΒ</span><span data-copy="en">FEB</span></div><div class="d">25</div><div class="w"><span data-copy="el">ΠΑΡ</span><span data-copy="en">FRI</span></div></div><div><span class="org">Pilgrim Preceptors</span><b>Annual Regional Conclave · Region Hellas</b><p><span data-copy="el">Δεύτερο Annual Regional Conclave, την Παρασκευή του κοινού τεκτονικού διημέρου.</span><span data-copy="en">Second Annual Regional Conclave, held on the Friday of the joint Masonic Weekend.</span></p><a class="ics" data-ics="2028-02-25|Pilgrim Preceptors · Annual Regional Conclave, Region Hellas (provisional)"><span data-copy="el">＋ Προσθήκη στο ημερολόγιο</span><span data-copy="en">＋ Add to calendar</span></a></div></li>
+          <li><div class="mini"><div class="m"><span data-copy="el">ΦΕΒ</span><span data-copy="en">FEB</span></div><div class="d">26</div><div class="w"><span data-copy="el">ΣΑΒ</span><span data-copy="en">SAT</span></div></div><div><span class="org">Order of Athelstan</span><b><span data-copy="el">Provincial Grand Court · Περιφέρεια Ελλάδος</span><span data-copy="en">Provincial Grand Court · Province of Greece</span></b><p><span data-copy="el">Το τελευταίο Σάββατο του Φεβρουαρίου, στο πλαίσιο του κοινού τεκτονικού διημέρου.</span><span data-copy="en">Last Saturday of February, as part of the joint Masonic Weekend.</span></p><a class="ics" data-ics="2028-02-26|Order of Athelstan · Provincial Grand Court, Province of Greece (provisional)"><span data-copy="el">＋ Προσθήκη στο ημερολόγιο</span><span data-copy="en">＋ Add to calendar</span></a></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="note"><span data-copy="el">Κάθε Conclave συνεδριάζει</span><span data-copy="en">Each Conclave meets</span> <strong><span data-copy="el">δύο φορές τον χρόνο</span><span data-copy="en">twice annually</span></strong> <span data-copy="el">από το τεκτονικό έτος 2026–2027. Το Annual Regional Conclave πραγματοποιείται το</span><span data-copy="en">from the Masonic year 2026–2027. The Annual Regional Conclave is held on the</span> <strong><span data-copy="el">τελευταίο Σαββατοκύριακο του Φεβρουαρίου</span><span data-copy="en">last weekend of February</span></strong> <span data-copy="el">μαζί με το Provincial Grand Court του Order of Athelstan. Οι ημερομηνίες του 2028 ακολουθούν το ίδιο πρόγραμμα και τελούν υπό επίσημη επιβεβαίωση. Το αναλυτικό πρόγραμμα θα γνωστοποιηθεί εγκαίρως.</span><span data-copy="en">together with the Provincial Grand Court of The Masonic Order of Athelstan. 2028 dates follow this pattern and are subject to official confirmation. The detailed programme will be communicated in due course.</span></p>
+    <p class="calendar-portal"><a href="#secretariat"><span data-copy="el">Πρόσβαση στη Γραμματεία για προσκλήσεις και απαντήσεις</span><span data-copy="en">Open Secretariat access for invitations and responses</span></a></p>
+  </section>
+
+  <section class="view secretariat" id="view-secretariat" aria-labelledby="h-secretariat">
+    <h2 class="title" id="h-secretariat"><span data-copy="el">Γραμματεία Region Hellas</span><span data-copy="en">Region Hellas Secretariat</span></h2>
+    <div class="rule" aria-hidden="true">✦</div>
+    <p class="sub"><span data-copy="el">Ιδιωτικός χώρος για εξουσιοδοτημένους χρήστες</span><span data-copy="en">Private portal for authorised users</span></p>
+    <article class="feature">
+      <h3><span data-copy="el">Σύνδεση στη Γραμματεία</span><span data-copy="en">Sign in to the Secretariat</span></h3>
+      <p><span data-copy="el">Συνδέσου με τον εξουσιοδοτημένο λογαριασμό σου στο ChatGPT για πρόσβαση στα αρχεία της Περιφέρειας και τις εργασίες της Γραμματείας.</span><span data-copy="en">Use your authorised ChatGPT account to access the region’s records and manage Secretariat work.</span></p>
+      <div class="secretariat-access">
+        <a href="https://pilgrim-preceptors-hellas-secretariat.dskiad.chatgpt.site/"><span data-copy="el">Είσοδος στη Γραμματεία</span><span data-copy="en">Open the Secretariat portal</span></a>
+      </div>
+    </article>
+    <ul class="portal-actions">
+      <li><h3><span data-copy="el">Μέλη και Conclaves</span><span data-copy="en">Members and Conclaves</span></h3><p><span data-copy="el">Διαχείριση μητρώου μελών και αρχείων των Conclaves.</span><span data-copy="en">Manage regional membership and Conclave records.</span></p></li>
+      <li><h3><span data-copy="el">Προσκλήσεις και απαντήσεις</span><span data-copy="en">Invitations and responses</span></h3><p><span data-copy="el">Διαχείριση προσκλήσεων, απαντήσεων και συμμετοχών.</span><span data-copy="en">Manage invitations, track replies and review attendance.</span></p></li>
+      <li><h3><span data-copy="el">Αρχεία Γραμματείας</span><span data-copy="en">Secretariat records</span></h3><p><span data-copy="el">Πρόσβαση στα διοικητικά αρχεία και έγγραφα της Περιφέρειας.</span><span data-copy="en">Access the region’s administrative records and documents.</span></p></li>
+    </ul>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Προβολή λαβάρου" data-aria-label-en="Banner preview" data-aria-label-el="Προβολή λαβάρου"><button class="x" aria-label="Κλείσιμο" data-aria-label-en="Close" data-aria-label-el="Κλείσιμο">×</button><img alt=""/><p></p></div>
+
+<footer>Pilgrim Preceptors · Region Hellas · <a href="#secretariat"><span data-copy="el">Γραμματεία</span><span data-copy="en">Secretariat</span></a> · <a href="https://pilgrimpreceptors.com/" target="_blank" rel="noopener">pilgrimpreceptors.com</a>
+  <p class="site-credit">
+    <span data-copy="el">Η ιστοσελίδα δημιουργήθηκε από τον <strong>Δημήτριο Σκιαδόπουλο</strong> για την υποστήριξη της οργάνωσης και της δημιουργίας του REGION HELLAS.</span>
+    <span data-copy="en">This website was created by <strong>Dimitrios Skiadopoulos</strong> to support the organisation and establishment of REGION HELLAS.</span>
+  </p>
+</footer>
+
+<script>
+function choose(lang) {
+  document.documentElement.lang = lang;
+  try { localStorage.setItem('region-hellas-language', lang); } catch {}
+  document.querySelectorAll('[data-language]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.language === lang));
+  });
+  for (const attr of ['alt', 'aria-label']) {
+    document.querySelectorAll('[data-' + attr + '-' + lang + ']').forEach(element => {
+      element.setAttribute(attr, element.getAttribute('data-' + attr + '-' + lang));
+    });
+  }
+  document.title = lang === 'el' ? 'Τεκτονικό Τάγμα των Προσκυνητών Καθηγουμένων · Region Hellas' : 'Pilgrim Preceptors · Region Hellas';
+
+}
+let preferredLanguage;
+try { preferredLanguage = localStorage.getItem('region-hellas-language'); } catch {}
+choose(preferredLanguage === 'en' ? 'en' : 'el');
+document.querySelectorAll('[data-language]').forEach(button => {
+  button.addEventListener('click', () => choose(button.dataset.language));
+});
+
+// Simple hash router
+const views=['home','banners','calendar','secretariat'];
+function route(){
+  const hash = location.hash.slice(1);
+  const v = hash === 'invitation' ? 'secretariat' : views.includes(hash) ? hash : 'home';
+  views.forEach(n=>document.getElementById('view-'+n).classList.toggle('active',n===v));
+  document.querySelectorAll('nav.menu a[data-view]').forEach(a=>{if(a.dataset.view===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+}
+addEventListener('hashchange', () => {
+  if (location.hash === '#main-content') return;
+  route();
+  document.querySelector('nav.menu').scrollIntoView({ behavior: 'instant' });
+  const heading = document.querySelector('.view.active h2');
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
+});
+document.querySelector('.skip-link').addEventListener('click', event => {
+  event.preventDefault();
+  document.getElementById('main-content').focus();
+});
+document.querySelectorAll('.ics').forEach(link => {
+  link.href = '#calendar';
+  link.addEventListener('click', event => event.preventDefault());
+});
+route();
+
+// Banner lightbox
+const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img'),lbCap=lb.querySelector('p');
+let bannerOpener;
+document.querySelectorAll('figure.banner button').forEach(b=>b.addEventListener('click',()=>{
+  bannerOpener = b;
+  lbImg.src=b.dataset.full;lbImg.alt=b.querySelector('img').alt;
+  lbCap.textContent=b.parentElement.querySelector('figcaption').firstChild.textContent;
+  lb.classList.add('open');lb.querySelector('.x').focus();
+}));
+function closeLb() {
+  if (!lb.classList.contains('open')) return;
+  lb.classList.remove('open');
+  bannerOpener.focus();
+}
+lb.addEventListener('click',e=>{if(e.target!==lbImg)closeLb()});
+addEventListener('keydown', event => {
+  if (!lb.classList.contains('open')) return;
+  if (event.key === 'Escape') closeLb();
+  if (event.key === 'Tab') event.preventDefault();
+});
+
+// Add-to-calendar (.ics, all-day events)
+document.querySelectorAll('.ics').forEach(a=>a.addEventListener('click',()=>{
+  const [date, englishTitle] = a.dataset.ics.split('|');
+  const greek = document.documentElement.lang === 'el';
+  const greekTitle = a.parentElement.querySelector('b [data-copy="el"]')?.textContent
+    ?? a.parentElement.querySelector('b').textContent;
+  const title = greek ? a.parentElement.querySelector('.org').textContent + ' · ' + greekTitle : englishTitle;
+  const escapedTitle = title.replaceAll('\\', '\\\\').replaceAll(',', '\\,').replaceAll(';', '\\;');
+  const d=date.replace(/-/g,''),n=new Date(date+'T00:00:00Z');n.setUTCDate(n.getUTCDate()+1);
+  const e=n.toISOString().slice(0,10).replace(/-/g,'');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Pilgrim Preceptors Region Hellas//EN','BEGIN:VEVENT',
+    'UID:'+d+'-'+Math.random().toString(36).slice(2)+'@region-hellas','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',
+    'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+e,'SUMMARY:'+escapedTitle,'LOCATION:'+(greek?'Ελλάδα':'Greece'),'URL:https://pilgrimpreceptors.com/','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+  const t=document.createElement('a');t.href=url;t.download='pilgrim-preceptors-'+date+'.ics';document.body.appendChild(t);t.click();t.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}));
+</script>
+</body>
+</html>

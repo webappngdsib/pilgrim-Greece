@@ -1,11 +1,18 @@
-# Pilgrim Preceptors – Membership Application
+# Pilgrim Preceptors · Region Hellas — combined site
 
-Live form: https://nglg-gsec.github.io/pilgrim-greece/ (once GitHub Pages is enabled)
+One repository with every Region Hellas web tool:
 
-- **Print / Save PDF** produces the two-page A4 form laid out exactly like the Word form ΑΙΤΗΣΗ, filled with the typed data and blue signatures.
-- **ADMIN** (code required) shows the applications saved on this device, the Excel export, and **Excel data**, which opens the Google Sheet with all registrations for editing.
+| Path | What it is | Original source |
+| --- | --- | --- |
+| [`index.html`](index.html) + [`assets/`](assets/) | Region Hellas site: Home, Banners, Calendar, Secretariat entry. The menu also links to the Constitutions and the Membership Application. | webappngdsib/Masonic-Order-of-Pilgrim-Preceptors |
+| [`constitution/`](constitution/) | Constitutions & Regulations 2026: all 46 rules and both appendices, search, topic index, with the original PDF (`constitutions-2026.pdf`, which remains authoritative). Opens with the access-code screen. | webappibds/Pilgrim-Preceptors-Constitution |
+| [`Pilgrim_Preceptors_Membership_Application.html`](Pilgrim_Preceptors_Membership_Application.html) + [`google-apps-script/`](google-apps-script/) | Membership Application form (print/PDF, ADMIN, Google Sheet sync) | this repository |
+| [`secretariat/`](secretariat/) | Reserved for the Secretariat portal code (now hosted on ChatGPT Sites) | pilgrim-preceptors-hellas-secretariat.dskiad.chatgpt.site |
 
-## Connecting the Google Sheet
+Everything is static HTML. Open `index.html` in a browser, or publish with GitHub Pages:
+**Settings → Pages → Source: GitHub Actions**. The workflow in `.github/workflows/pages.yml` deploys on every push to `main`.
+
+## Membership Application: connecting the Google Sheet
 
 The sheet *Pilgrim Preceptors – Membership Applications* is in the owner's Google Drive.
 To have every saved application written into it:
