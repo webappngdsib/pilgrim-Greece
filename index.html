@@ -293,7 +293,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; margin-i
 
 html[lang="el"] [data-copy="en"], html[lang="en"] [data-copy="el"] { display: none !important; }
 .site-language {
-  position: fixed;
+  position: absolute;
   top: max(7px, env(safe-area-inset-top));
   right: max(8px, env(safe-area-inset-right));
   z-index: 45;
@@ -323,8 +323,9 @@ html[lang="el"] [data-copy="en"], html[lang="en"] [data-copy="el"] { display: no
 .site-language button:focus-visible { outline-color: white; }
 .site-language span { font-size: 1.15rem; }
 header.top { padding-top: calc(62px + env(safe-area-inset-top)); }
-nav.menu { top: calc(63px + env(safe-area-inset-top)); }
-.order-history { scroll-margin-top: calc(185px + env(safe-area-inset-top)); }
+nav.menu { top: env(safe-area-inset-top, 0px); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 11; background: var(--deep); }
+.order-history { scroll-margin-top: calc(120px + env(safe-area-inset-top)); }
 @media print { .site-language { display: none !important; } }
 
 main p:not(.sub, .signature, .order-source, .calendar-portal) {
