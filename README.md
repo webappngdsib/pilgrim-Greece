@@ -1,20 +1,7 @@
-# Pilgrim Preceptors – Membership Application
+# Moved
 
-Live form: https://webappngdsib.github.io/pilgrim-Greece/
+The Membership Application now lives in the Region Hellas portal: **https://github.com/webappngdsib/Masonic-Order-of-Pilgrim-Preceptors** (folder `application/`)
 
-Part of the Hellas Secretariat hub: https://webappibds.github.io/Pilgrim-Preceptors-Constitution/
+- Live form: https://webappngdsib.github.io/Masonic-Order-of-Pilgrim-Preceptors/application/
 
-- **Print / Save PDF** produces the two-page A4 form laid out exactly like the Word form ΑΙΤΗΣΗ, filled with the typed data and blue signatures.
-- **ADMIN** (code required) shows the applications saved on this device, the Excel export, and **Excel data**, which opens the Google Sheet with all registrations for editing.
-
-## Connecting the Google Sheet
-
-The sheet *Pilgrim Preceptors – Membership Applications* is in the owner's Google Drive.
-To have every saved application written into it:
-
-1. Open the sheet → **Extensions → Apps Script**.
-2. Replace the contents of `Code.gs` with [`google-apps-script/Code.gs`](google-apps-script/Code.gs) and save.
-3. **Deploy → New deployment → Web app**: *Execute as* **Me**, *Who has access* **Anyone**. Authorise when asked.
-4. Copy the web app URL and paste it into `SHEET_SCRIPT_URL` near the top of the script in `Pilgrim_Preceptors_Membership_Application.html`.
-
-After that, **Save application** sends the entry to the sheet, and **Send all to Google Sheet** (in ADMIN) sends everything saved on that device.
+The pages here only redirect to the portal, so old links keep working.
