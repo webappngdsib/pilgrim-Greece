@@ -23,3 +23,17 @@ To have every saved application written into it:
 4. Copy the web app URL and paste it into `SHEET_SCRIPT_URL` near the top of the script in `Pilgrim_Preceptors_Membership_Application.html`.
 
 After that, **Save application** sends the entry to the sheet, and **Send all to Google Sheet** (in ADMIN) sends everything saved on that device.
+
+## Secretariat: Accepted replies
+
+**Γραμματεία → ✔ Αποδεκτές απαντήσεις** (`#accepted-replies`) lists every invitation reply you have marked as accepted in Gmail, with search, a preview of each email, an *Open in Gmail* link and a CSV download. It asks for the access code (1966), and the code is checked by Google's side before any email is returned.
+
+To mark a reply as accepted, put the Gmail label **Accepted replies** on it.
+
+Connecting it (once):
+
+1. Signed in with the Gmail account that receives the replies, create a new project at https://script.google.com and paste [`google-apps-script/AcceptedReplies.gs`](google-apps-script/AcceptedReplies.gs).
+2. **Project Settings → Script Properties**: add `ACCESS_CODE` = `1966`.
+3. Run **setup** once and allow Gmail access.
+4. **Deploy → New deployment → Web app**: *Execute as* **Me**, *Who has access* **Anyone**.
+5. Paste the web app URL into `REPLIES_SCRIPT_URL` near the end of `index.html`.
