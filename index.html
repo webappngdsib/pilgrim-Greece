@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <title>Pilgrim Preceptors · Region Hellas</title>
-<meta name="description" content="The Masonic Order of Pilgrim Preceptors · Region Hellas — regional calendar, official banners and Secretariat access."/>
+<meta name="description" content="The Masonic Order of Pilgrim Preceptors · Region Hellas — regional calendar, founding invitation, official banners and Secretariat access."/>
 <style>
 :root{--purple:#642078;--deep:#321146;--gold:#c69b36;--gold-l:#e8ca7a;--navy:#14204a;--cream:#fbfaf6;--ink:#28212c;--muted:#66556b;--line:#eadfcb}
 *{box-sizing:border-box}
@@ -365,6 +365,31 @@ main p:not(.sub, .signature, .order-source, .calendar-portal) {
 .reply-preview dd { margin:0; overflow-wrap:anywhere; }
 .reply-preview .body { white-space:pre-wrap; line-height:1.6; border-top:1px solid var(--line); padding-top:14px; overflow-wrap:anywhere; }
 .reply-badge { display:inline-block; background:#e3f3e8; color:#1f6a3e; border-radius:99px; padding:2px 10px; font-size:13px; font-weight:700; margin-bottom:8px; }
+
+/* Personal invitation */
+.paper{max-width:850px;margin:0 auto;background:#fff;box-shadow:0 6px 35px #32203b26}
+.paper img{width:100%;height:auto;display:block}
+.meta{text-align:center;color:var(--muted);font:13px system-ui,sans-serif;margin:12px auto 0}
+@media print{.meta{display:none!important}.paper{box-shadow:none;max-width:none}}
+@media (max-width: 600px) {
+  nav.menu ul { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  nav.menu li { grid-column: span 2; }
+  nav.menu li:nth-child(4), nav.menu li:nth-child(5) { grid-column: span 3; }
+}
+@media (max-width: 350px) {
+  nav.menu ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  nav.menu li, nav.menu li:nth-child(4), nav.menu li:nth-child(5) { grid-column: auto; }
+  nav.menu li:nth-child(5) { grid-column: 1 / -1; }
+}
+
+/* Secretariat hub */
+.sec-hub { margin: 26px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 14px; }
+.sec-hub a { display: flex; gap: 14px; align-items: flex-start; height: 100%; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 10px; padding: 18px; text-decoration: none; color: var(--ink); transition: box-shadow .2s, transform .2s; }
+.sec-hub a:hover, .sec-hub a:focus-visible { box-shadow: 0 8px 24px #32114622; transform: translateY(-2px); }
+.sec-hub svg { width: 30px; height: 30px; flex: none; color: var(--purple); margin-top: 2px; }
+.sec-hub h3 { margin: 0 0 6px; color: var(--deep); font-size: 1.125rem; }
+.sec-hub p { margin: 0; text-align: left; hyphens: manual; line-height: 1.5; color: var(--muted); font-size: .9375rem; }
+.sec-hub .tag { display: inline-block; margin-top: 8px; font: 600 12px system-ui, sans-serif; letter-spacing: .06em; color: var(--purple); text-transform: uppercase; }
 </style>
 </head>
 <body>
@@ -382,11 +407,10 @@ main p:not(.sub, .signature, .order-source, .calendar-portal) {
 <nav class="menu" aria-label="Κύρια πλοήγηση" data-aria-label-en="Main menu" data-aria-label-el="Κύρια πλοήγηση">
   <ul>
     <li><a href="#home" data-view="home"><span data-copy="el">Αρχική</span><span data-copy="en">Home</span></a></li>
+    <li><a href="#invitation" data-view="invitation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-copy="el">Πρόσκληση</span><span data-copy="en">Invitation</span></a></li>
     <li><a href="#banners" data-view="banners"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3v18M5 4h13l-3 4.5 3 4.5H5"/></svg><span data-copy="el">Λάβαρα</span><span data-copy="en">Banners</span></a></li>
     <li><a href="#calendar" data-view="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span data-copy="el">Ημερολόγιο</span><span data-copy="en">Calendar</span></a></li>
     <li><a href="#secretariat" data-view="secretariat"><span data-copy="el">Γραμματεία</span><span data-copy="en">Secretariat</span></a></li>
-    <li><a href="constitution/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6M8 14h8M8 17h6"/></svg><span data-copy="el">Κανονισμοί 2026</span><span data-copy="en">Constitutions 2026</span></a></li>
-    <li><a href="Pilgrim_Preceptors_Membership_Application.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span data-copy="el">Αίτηση μέλους</span><span data-copy="en">Membership Application</span></a></li>
     <li><a href="https://pilgrimpreceptors.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span data-copy="el">Επίσημος ιστότοπος</span><span data-copy="en">Official Website</span></a></li>
   </ul>
 </nav>
@@ -446,6 +470,16 @@ main p:not(.sub, .signature, .order-source, .calendar-portal) {
         <p><span data-copy="el">Το 1998 καθιερώθηκε στο Λονδίνο το Κονκλάβιο του Αγίου Αυγουστίνου. Με τα χρόνια, το Τάγμα επεκτάθηκε πέρα από τη Βρετανία. Το Κονκλάβιο Mayflower καθιερώθηκε για τις Ηνωμένες Πολιτείες το 2010 και το Κονκλάβιο Athenaeum στην Αθήνα το 2019.</span><span data-copy="en">The Saint Augustine Conclave was consecrated in London in 1998. Over the years the Order expanded beyond Britain. Mayflower Conclave was consecrated for the United States in 2010, and Athenaeum Conclave in Athens in 2019.</span></p>
        </section>
     </section>
+  </section>
+
+  <!-- INVITATION -->
+  <section class="view" id="view-invitation" aria-labelledby="h-inv">
+    <h2 class="title" id="h-inv"><span data-copy="el">Προσωπική πρόσκληση</span><span data-copy="en">Personal Invitation</span></h2>
+    <div class="rule">✦</div>
+    <p class="sub"><span data-copy="el">Ιδρυτικά μέλη · Αθήνα, 9 Νοεμβρίου 2026</span><span data-copy="en">Founding Membership · Athens, 9 November 2026</span></p>
+    <div class="paper"><img id="letter" src="assets/invitation/invitation-el.webp" alt="Official invitation in Greek" width="1014" height="1432"/></div>
+    <p class="meta" id="meta">Επίσημη πρόσκληση · Ελληνική έκδοση</p>
+    <details><summary id="summary">Κείμενο πρόσκλησης (για αντιγραφή και αναζήτηση)</summary><pre id="transcript"></pre></details>
   </section>
 
   <!-- BANNERS -->
@@ -510,13 +544,17 @@ main p:not(.sub, .signature, .order-source, .calendar-portal) {
       <p><span data-copy="el">Συνδέσου με τον εξουσιοδοτημένο λογαριασμό σου στο ChatGPT για πρόσβαση στα αρχεία της Περιφέρειας και τις εργασίες της Γραμματείας.</span><span data-copy="en">Use your authorised ChatGPT account to access the region’s records and manage Secretariat work.</span></p>
       <div class="secretariat-access">
         <a href="https://pilgrim-preceptors-hellas-secretariat.dskiad.chatgpt.site/"><span data-copy="el">Είσοδος στη Γραμματεία</span><span data-copy="en">Open the Secretariat portal</span></a>
-        <a class="secondary" href="#accepted-replies"><span data-copy="el">✔ Αποδεκτές απαντήσεις</span><span data-copy="en">✔ Accepted replies</span></a>
       </div>
     </article>
-    <ul class="portal-actions">
-      <li><h3><span data-copy="el">Μέλη και Conclaves</span><span data-copy="en">Members and Conclaves</span></h3><p><span data-copy="el">Διαχείριση μητρώου μελών και αρχείων των Conclaves.</span><span data-copy="en">Manage regional membership and Conclave records.</span></p></li>
-      <li><h3><span data-copy="el">Προσκλήσεις και απαντήσεις</span><span data-copy="en">Invitations and responses</span></h3><p><span data-copy="el">Διαχείριση προσκλήσεων, απαντήσεων και συμμετοχών.</span><span data-copy="en">Manage invitations, track replies and review attendance.</span></p></li>
-      <li><h3><span data-copy="el">Αρχεία Γραμματείας</span><span data-copy="en">Secretariat records</span></h3><p><span data-copy="el">Πρόσβαση στα διοικητικά αρχεία και έγγραφα της Περιφέρειας.</span><span data-copy="en">Access the region’s administrative records and documents.</span></p></li>
+    <ul class="sec-hub">
+      <li><a href="https://pilgrim-preceptors-hellas-secretariat.dskiad.chatgpt.site/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><h3><span data-copy="el">Portal Γραμματείας</span><span data-copy="en">Secretariat portal</span></h3><p><span data-copy="el">Μέλη, Conclaves, προσκλήσεις, αλληλογραφία, έγγραφα και διαχείριση.</span><span data-copy="en">Members, Conclaves, invitations, correspondence, documents and administration.</span></p><span class="tag"><span data-copy="el">Σύνδεση ChatGPT</span><span data-copy="en">ChatGPT sign-in</span></span></div></a></li>
+      <li><a href="#accepted-replies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/><path d="m15 17 2 2 4-4"/></svg><div><h3><span data-copy="el">Αποδεκτές απαντήσεις</span><span data-copy="en">Accepted replies</span></h3><p><span data-copy="el">Οι απαντήσεις που αποδέχθηκαν την πρόσκληση, με προεπισκόπηση του email.</span><span data-copy="en">Replies accepting the invitation, with a preview of each email.</span></p><span class="tag"><span data-copy="el">Κωδικός πρόσβασης</span><span data-copy="en">Access code</span></span></div></a></li>
+      <li><a href="#invitation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><h3><span data-copy="el">Προσωπική πρόσκληση</span><span data-copy="en">Personal invitation</span></h3><p><span data-copy="el">Η επίσημη πρόσκληση ιδρυτικών μελών, στα ελληνικά και στα αγγλικά.</span><span data-copy="en">The official founding-member invitation in Greek and English.</span></p><span class="tag"><span data-copy="el">Δημόσιο</span><span data-copy="en">Public</span></span></div></a></li>
+      <li><a href="Pilgrim_Preceptors_Membership_Application.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><div><h3><span data-copy="el">Αίτηση νέου μέλους</span><span data-copy="en">New member application</span></h3><p><span data-copy="el">Συμπλήρωση, υπογραφή και εκτύπωση της αίτησης· ADMIN για τις αποθηκευμένες αιτήσεις.</span><span data-copy="en">Fill in, sign and print the application; ADMIN for saved applications.</span></p><span class="tag"><span data-copy="el">Φόρμα</span><span data-copy="en">Form</span></span></div></a></li>
+      <li><a href="constitution/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6M8 14h8M8 17h6"/></svg><div><h3><span data-copy="el">Κανονισμοί 2026</span><span data-copy="en">Constitutions 2026</span></h3><p><span data-copy="el">Οι 46 κανόνες και τα παραρτήματα, με αναζήτηση και το επίσημο PDF.</span><span data-copy="en">All 46 rules and appendices, with search and the official PDF.</span></p><span class="tag"><span data-copy="el">Κωδικός πρόσβασης</span><span data-copy="en">Access code</span></span></div></a></li>
+      <li><a href="constitution/constitutions-2026.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 13h6M12 10v7"/></svg><div><h3><span data-copy="el">Κανονισμοί 2026 (PDF)</span><span data-copy="en">Constitutions 2026 (PDF)</span></h3><p><span data-copy="el">Το πρωτότυπο έγγραφο, που παραμένει το έγκυρο κείμενο.</span><span data-copy="en">The original document, which remains authoritative.</span></p><span class="tag"><span data-copy="el">PDF</span><span data-copy="en">PDF</span></span></div></a></li>
+      <li><a href="#calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><div><h3><span data-copy="el">Ημερολόγιο εκδηλώσεων</span><span data-copy="en">Events calendar</span></h3><p><span data-copy="el">Ημερομηνίες 2027–2028 και προσθήκη στο ημερολόγιό σας.</span><span data-copy="en">Dates for 2027–2028, with add-to-calendar.</span></p><span class="tag"><span data-copy="el">Δημόσιο</span><span data-copy="en">Public</span></span></div></a></li>
+      <li><a href="#banners"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3v18M5 4h13l-3 4.5 3 4.5H5"/></svg><div><h3><span data-copy="el">Λάβαρα</span><span data-copy="en">Banners</span></h3><p><span data-copy="el">Τα επίσημα λάβαρα του Region Hellas και των Conclaves.</span><span data-copy="en">The official banners of Region Hellas and its Conclaves.</span></p><span class="tag"><span data-copy="el">Δημόσιο</span><span data-copy="en">Public</span></span></div></a></li>
     </ul>
   </section>
 
@@ -569,6 +607,7 @@ main p:not(.sub, .signature, .order-source, .calendar-portal) {
 </footer>
 
 <script>
+const texts={'el': '           THE MASONIC ORDER OF PILGRIM PRECEPTORS\n                       REGION HELLAS\n                 FOUR CONCLAVES AND INAUGURATION OF A NEW REGION\n      ΠΡΟΣΩΠΙΚΗ ΠΡΟΣΚΛΗΣΗ ΓΙΑ ΙΔΡΥΤΙΚΗ ΙΔΙΟΤΗΤΑ ΜΕΛΟΥ  ΑΘΗΝΑ 9 ΝΟΕΜΒΡΙΟΥ 2026\n\nΑγαπητέ Αδελφέ,\nΟ Αδ. Ιωάννης Μπενετάτος, Past Grand Registrar του The Masonic Order of Pilgrim\nPreceptors και Provincial Grand Master της Province of Greece του Masonic Order of\nAthelstan in England, Wales and its Provinces Overseas μαζι με τον  Αδ. Αριστείδη\nΣάμιο,  Past Grand  Registrar  και Designated Regional Governor, σας απευθύνει\nπροσωπική πρόσκληση να γίνετε Ιδρυτικό Μέλος  ενός από τα τέσσερα νέα Conclaves\nτου The Masonic Order of Pilgrim Preceptors, τα οποία πρόκειται να εγκαθιδρυθούν στην\nΕλλάδα.\nΗ προσωπική επιλογή σας από τους Αδ. Ιωάννη Μπενετάτο και Αδ. Αριστείδη Σάμιο\nεκφράζει την ιδιαίτερη εκτίμηση προς την αδελφική σας προσφορά και τη συμβολή\nσας στην Ελευθεροτεκτονική.\nΑΠΑΡΑΙΤΗΤΕΣ ΠΡΟΥΠΟΘΕΣΕΙΣ ΕΙΣΔΟΧΗΣ\nΑπαραίτητη προϋπόθεση για την εισδοχή ως Ιδρυτικό Μέλος είναι ο Αδελφός να έχει\nεγκατασταθεί ως Σεβάσμιος Διδάσκαλος σε Στοά υπό την Εθνική Μεγάλη Στοά της\nΕλλάδος  , καθώς και ως Α΄ Άρχων σε Περιστύλιο Βασιλικής Αψίδος υπό το Ύπατο\nΜέγα Περιστύλιο της Ελλάδος και να διατηρεί ενεργή ιδιότητα μέλους στα αντίστοιχα\nσώματα.\nΠΑΡΑΣΚΕΥΗ, 26 ΦΕΒΡΟΥΑΡΙΟΥ 2027  - The Masonic Order of Pilgrim Preceptors\nΘα  πραγματοποιηθεί η Εγκαθίδρυση των τεσσάρων νέων Conclaves  και η επίσημη\nInauguration του νέου Region του The Masonic Order of Pilgrim Preceptors στην Ελλάδα.\nΟ Αδ. Αριστείδης Σάμιος, Past Grand Registrar και Designated Regional Governor, θα\nαναλάβει τα καθήκοντα του Regional Governor. Από το Masonic year 2026–2027, κάθε\nConclave θα συνεδριάζει δύο φορές ετησίως. Το Annual Regional Conclave θα αποτελεί\nμέρος κοινού Masonic Weekend με το Provincial Grand Court του The Masonic Order of\nAthelstan στην Ελλάδα, το τελευταίο Σάββατο του Φεβρουαρίου (28 Φεβρουαρίου 2026 και\n27 Φεβρουαρίου 2027). Το 2027 οι εργασίες των Pilgrim Preceptors θα διεξαχθούν την\nΠαρασκευή 26 Φεβρουαρίου και θα ακολουθήσει το Provincial Grand Court του Athelstan το\nΣάββατο 27 Φεβρουαρίου.\nΣΑΒΒΑΤΟ, 27 ΦΕΒΡΟΥΑΡΙΟΥ 2027 - Masonic Order of Athelstan in England, Wales and\nits Provinces Overseas\nΤην επόμενη ημέρα θα πραγματοποιηθεί η Επαρχιακή Μεγάλη Συνέλευση της Επαρχίας\nΕλλαδός του The Masonic Order of Athelstan, με την Αφιέρωση του νέου Επαρχιακού\nΛαβάρου και την Εγκαθίδρυση του όγδοου Court της Province μας.\nΦΙΛΟΞΕΝΙΑ ΤΩΝ ΑΔΕΛΦΩΝ\nΣτους Αδελφοί που θα ταξιδέψουν από περιοχές εκτός της διοργανώτριας περιοχής θα\nπροσφερθεί δωρεάν διαμονή την Πέμπτη 25 και την Παρασκευή 26 Φεβρουαρίου 2027. Η\nΕπαρχία Ελλαδος   θα προσφέρει επίσης χωρίς χρέωση το γεύμα του Σαββάτου 27\nΦεβρουαρίου 2027.\nΕΤΗΣΙΑ ΣΥΝΔΡΟΜΗ ΚΑΙ ΔΙΑΣΗΜΑ\nΤο συνολικό κόστος για την annual subscription, τα regalia του Order (tie, lapel pin,\nsash, collar και jewel), καθώς και τα Rituals και Constitutions, ανέρχεται σε €100.\nΗ παρουσία σας θα αποτελέσει ιδιαίτερη τιμή. Παρακαλούμε να επιβεβαιώσετε τη\nσυμμετοχή σας εντός δύο (2) ημερών από την αποστολή της παρούσας πρόσκλησης.\nΤο αναλυτικό πρόγραμμα και οι λοιπές λεπτομέρειες θα γνωστοποιηθούν εγκαίρως.\nΜε αδελφικούς χαιρετισμούς,\nDimitrios Skiadopoulos\nPast Assistant Grand Marshal ,Executive Organiser, Region Hellas\ndskiad@gmail.com | +30 695 109 7562\n\n\n                                                                                           Σελίδα 1 από 2', 'en': '          THE MASONIC ORDER OF PILGRIM PRECEPTORS\n                      REGION HELLAS\n                FOUR CONCLAVES AND INAUGURATION OF A NEW REGION\n        PERSONAL INVITATION TO FOUNDING MEMBERSHIP ATHENS 9 ΝOVEMBER 2026\n\nDear Brother,\nBro. Ioannis Benetatos, Past Grand Registrar of The Masonic Order of Pilgrim Preceptors\nand Provincial Grand Master of the Province of Greece of the Masonic Order of Athelstan in\nEngland, Wales and  its Provinces Overseas and Bro. Aristidis Samios, Past Grand\nRegistrar and Designated Regional Governor, are pleased to jointly extend this\npersonal invitation to you for becoming a Founding Member of one of the four new\nConclaves of TheMasonic Order of Pilgrim Preceptors, which are to be consecrated in\nGreece. \u200b\nYour personal selection, jointly made by Bro. Ioannis Benetatos and Bro.\nAristidis Samios, reflects their shared appreciation of your fraternal service,\nyour dedication to the Craft, and your valuable contribution to Freemasonry.\n                             ESSENTIAL QUALIFICATIONS FOR ADMISSION\nTo be admitted as a Founding Member, a Brother must have been duly installed as\nWorshipful Master of a Craft Lodge under the National Grand Lodge of Greece and as\nFirst Principal of a Royal Arch Chapter under the Supreme Grand Chapter of Royal\nArch Masons of Greece and must remain an active member of the respective bodies.\nFRIDAY, 26 FEBRUARY 2027 The Masonic Order of Pilgrim Preceptors\nThe Consecration of the four new Conclaves and the official Inauguration of the new Region\nof The Masonic Order of Pilgrim Preceptors in Greece will take place. Bro. Aristidis Samios,\nPast Grand Registrar and Designated Regional Governor,  will assume the office of\nRegional Governor. From the Masonic year 2026–2027, each Conclave will meet twice\nannually. The Annual Regional Conclave will form part of a joint Masonic Weekend with the\nProvincial Grand Court of The Masonic Order of Athelstan in Greece, on the last Saturday of\nFebruary (28 February 2026 and 27 February 2027). In 2027 the Pilgrim Preceptors meeting\nwill take place on Friday 26 February, followed by the Athelstan Provincial Grand Court on\nSaturday 27 February.\nSATURDAY, 27 FEBRUARY 2027 The Masonic Order of Athelstan\nThe following day, the Provincial Grand Court Assembly of the Province of Greece of\nThe Masonic Order of Athelstan  will be held, including the Dedication of the new\nProvincial Banner and the Consecration of the eighth (8th) Court of our Province.\n                                            HOSPITALITY FOR BRETHREN\nBrethren travelling from outside the host area will be offered complimentary accommodation\non Thursday 25 and Friday 26 February 2027. The Province of Greece of Athelstan will also\nprovide the luncheon of the Provincial Grand Court on Saturday 27 February 2027 free of\ncharge.\n                               ANNUAL SUBSCRIPTION AND REGALIA\nThe total cost of the annual subscription, the Order regalia (tie, lapel pin, sash, collar\nand jewel), together with the Rituals and Constitutions, is €100.\nYour presence would be a particular honour. Kindly confirm your participation within\ntwo  (2) days of receiving  this  invitation. The detailed programme and further\narrangements will be communicated in due course.\n\nWith warm fraternal regards,\nDimitrios Skiadopoulos\nPast Assistant Grand Marshal ,Executive Organiser, Region Hellas\ndskiad@gmail.com | +30 695 109 7562\n\n\n\n\n\n                                                                                         Σελίδα 2 από 2'};
 function choose(lang) {
   document.documentElement.lang = lang;
   try { localStorage.setItem('region-hellas-language', lang); } catch {}
@@ -581,6 +620,12 @@ function choose(lang) {
     });
   }
   document.title = lang === 'el' ? 'Τεκτονικό Τάγμα των Προσκυνητών Καθηγουμένων · Region Hellas' : 'Pilgrim Preceptors · Region Hellas';
+  const img = document.getElementById('letter');
+  img.src = 'assets/invitation/invitation-' + lang + '.webp';
+  img.alt = lang === 'el' ? 'Επίσημη πρόσκληση στα ελληνικά' : 'Official invitation in English';
+  document.getElementById('meta').textContent = lang === 'el' ? 'Επίσημη πρόσκληση · Ελληνική έκδοση' : 'Official invitation · English version';
+  document.getElementById('summary').textContent = lang === 'el' ? 'Κείμενο πρόσκλησης (για αντιγραφή και αναζήτηση)' : 'Invitation text (copyable and searchable)';
+  document.getElementById('transcript').textContent = texts[lang];
 
 }
 let preferredLanguage;
@@ -591,10 +636,10 @@ document.querySelectorAll('[data-language]').forEach(button => {
 });
 
 // Simple hash router
-const views=['home','banners','calendar','secretariat','replies'];
+const views=['home','invitation','banners','calendar','secretariat','replies'];
 function route(){
   const hash = location.hash.slice(1);
-  const v = hash === 'invitation' ? 'secretariat' : hash === 'accepted-replies' ? 'replies' : views.includes(hash) ? hash : 'home';
+  const v = hash === 'accepted-replies' ? 'replies' : views.includes(hash) ? hash : 'home';
   views.forEach(n=>document.getElementById('view-'+n).classList.toggle('active',n===v));
   const navView = v === 'replies' ? 'secretariat' : v;
   document.querySelectorAll('nav.menu a[data-view]').forEach(a=>{if(a.dataset.view===navView)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});

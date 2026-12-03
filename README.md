@@ -4,7 +4,7 @@ One repository with every Region Hellas web tool:
 
 | Path | What it is | Original source |
 | --- | --- | --- |
-| [`index.html`](index.html) + [`assets/`](assets/) | Region Hellas site: Home, Banners, Calendar, Secretariat entry. The menu also links to the Constitutions and the Membership Application. | webappngdsib/Masonic-Order-of-Pilgrim-Preceptors |
+| [`index.html`](index.html) + [`assets/`](assets/) | Region Hellas site. Main menu: Home, Invitation (personal founding-member invitation, Greek/English), Banners, Calendar, Secretariat, Official website. The **Secretariat** page gathers everything else: Secretariat portal, Accepted replies, Personal invitation, New member application, Constitutions 2026 (site and PDF), Calendar and Banners. | webappngdsib/Masonic-Order-of-Pilgrim-Preceptors |
 | [`constitution/`](constitution/) | Constitutions & Regulations 2026: all 46 rules and both appendices, search, topic index, with the original PDF (`constitutions-2026.pdf`, which remains authoritative). Opens with the access-code screen. | webappibds/Pilgrim-Preceptors-Constitution |
 | [`Pilgrim_Preceptors_Membership_Application.html`](Pilgrim_Preceptors_Membership_Application.html) + [`google-apps-script/`](google-apps-script/) | Membership Application form (print/PDF, ADMIN, Google Sheet sync) | this repository |
 | [`secretariat/`](secretariat/) | Reserved for the Secretariat portal code (now hosted on ChatGPT Sites) | pilgrim-preceptors-hellas-secretariat.dskiad.chatgpt.site |
