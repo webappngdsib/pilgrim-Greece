@@ -1,6 +1,8 @@
 # Pilgrim Preceptors – Membership Application
 
-Live form: https://nglg-gsec.github.io/pilgrim-greece/ (once GitHub Pages is enabled)
+Live form: https://webappngdsib.github.io/pilgrim-Greece/
+
+Part of the Hellas Secretariat hub: https://webappibds.github.io/Pilgrim-Preceptors-Constitution/
 
 - **Print / Save PDF** produces the two-page A4 form laid out exactly like the Word form ΑΙΤΗΣΗ, filled with the typed data and blue signatures.
 - **ADMIN** (code required) shows the applications saved on this device, the Excel export, and **Excel data**, which opens the Google Sheet with all registrations for editing.
