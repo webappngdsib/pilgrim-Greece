@@ -16,3 +16,18 @@ To have every saved application written into it:
 4. Copy the web app URL and paste it into `SHEET_SCRIPT_URL` near the top of the script in `Pilgrim_Preceptors_Membership_Application.html`.
 
 After that, **Save application** sends the entry to the sheet, and **Send all to Google Sheet** (in ADMIN) sends everything saved on that device.
+
+## Email notifications
+
+When an application is saved with **Save application**, the script also emails it, from the Google account that owns the script:
+
+- **To the person chosen under ΥΠΟΨΗ:** a summary of the application with the signatures and a PDF copy attached. Reply goes to the candidate.
+- **To the candidate** (if an email address was typed): a confirmation with the PDF copy.
+- **To every address in `EMAIL_ALWAYS`** (e.g. the Provincial office), if set at the top of `Code.gs`.
+
+Saving the same application again sends an "Updated application" email to ΥΠΟΨΗ only. **Send all to Google Sheet** never sends emails.
+Each part can be switched on or off at the top of `Code.gs` (`EMAIL_ATTENTION`, `EMAIL_CANDIDATE`, `EMAIL_ALWAYS`).
+
+**After pasting a new `Code.gs`:** run `testEmail` once (it emails a sample to you and asks for the Gmail permission), then
+**Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy**. This keeps the same web app URL, so the form needs no change.
+A personal Gmail account can send about 100 emails a day.
